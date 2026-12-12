@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Home Page";
+    var productList = ViewData["Products"] as List<Product> ?? new List<Product>();
+}
+
+<partial name="~/Views/components/section/hero.cshtml" />
+<partial name="~/Views/components/section/listbank.cshtml" />
+<partial name="~/Views/components/section/products.cshtml" />
+
+<div class="text-center mt-8">
+    <h1 class="display-4">Welcome mệt </h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<ul>
+    @foreach (var item in productList)
+    {
+        <li>@item.Id - @item.Name</li>
+    }
+</ul>

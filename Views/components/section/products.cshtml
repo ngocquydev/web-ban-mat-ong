@@ -1,0 +1,84 @@
+@{
+    var honeyProducts = new[]
+    {
+        new { Name = "Mật Ong Hảo Hạn 1L", Image = "/images/honey-1.svg", Badge = "Bán chạy", Price = "80.000₫", OldPrice = "85.000₫" },
+        new { Name = "Mật Ong Nhập Khẩu 1L", Image = "/images/honey-2.svg", Badge = "Bán chạy", Price = "80.000₫", OldPrice = "85.000₫" },
+        new { Name = "Mật Ong Rừng Đà Lạt 5L", Image = "/images/honey-3.svg", Badge = "", Price = "65.000₫", OldPrice = "" },
+        new { Name = "Mật Ong Hảo Hạn 5L", Image = "/images/honey-1.svg", Badge = "", Price = "55.000₫", OldPrice = "" },
+        new { Name = "Mật Ong Nguyên Chất 7L", Image = "/images/honey-4.svg", Badge = "", Price = "80.000₫", OldPrice = "85.000₫" },
+        new { Name = "Mật Ong Nhập Khẩu 7L", Image = "/images/honey-2.svg", Badge = "", Price = "80.000₫", OldPrice = "85.000₫" },
+        new { Name = "Mật Ong Hoa Nhãn 8L", Image = "/images/honey-4.svg", Badge = "", Price = "105.000₫", OldPrice = "" },
+        new { Name = "Mật Ong Rừng Đà Lạt 8L", Image = "/images/honey-3.svg", Badge = "", Price = "240.000₫", OldPrice = "600.000₫" },
+        new { Name = "Mật Ong Nguyên Chất 8L", Image = "/images/honey-4.svg", Badge = "", Price = "80.000₫", OldPrice = "85.000₫" },
+    };
+}
+
+<section class="mt-10 mb-12">
+    <!-- Header Section -->
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+            <div class="flex items-center gap-1.5 text-sm text-[#7B4F2C] font-medium mb-1">
+                <span>Sản phẩm</span>
+                <span>🐝</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-amber-400">
+                Mật ong nhập khẩu
+            </h2>
+        </div>
+
+        <a href="#" class="inline-flex items-center bg-[#FFF3DA] rounded-full p-1 pr-3 gap-2.5 hover:bg-[#FFE9BE] transition group">
+            <span class="bg-amber-400 group-hover:bg-amber-500 text-white text-sm font-semibold px-5 py-1.5 rounded-full transition">
+                Xem thêm
+            </span>
+            <span class="w-5 h-5 rounded-full border border-amber-400 text-amber-500 flex items-center justify-center text-[10px]">
+                <i class="fa-solid fa-chevron-right"></i>
+            </span>
+        </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        @foreach (var item in honeyProducts)
+        {
+            <div class="group bg-white border border-gray-200 rounded-2xl p-3 flex flex-col justify-between hover:shadow-md hover:border-amber-300 transition">
+                <div>
+                    <a href="#" class="block aspect-square rounded-xl overflow-hidden bg-gray-50 mb-3">
+                        <img src="@item.Image"
+                             alt="@item.Name"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                             loading="lazy" />
+                    </a>
+
+                    <h3 class="text-sm font-medium text-stone-800 line-clamp-2 min-h-[20px]">
+                        <a href="#" class="!text-stone-800 hover:!text-amber-500 transition">@item.Name</a>
+                    </h3>
+
+                    @if (!string.IsNullOrEmpty(item.Badge))
+                    {
+                        <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded bg-[#EAE3DD] text-[#7B4F2C] text-[11px] font-medium">
+                            @item.Badge
+                        </span>
+                    }
+                </div>
+
+                <div class="flex items-center justify-between gap-2 mt-4 pt-1">
+                    <div class="flex flex-wrap items-baseline gap-1.5">
+                        <span class="text-sm font-bold text-amber-500">@item.Price</span>
+                        @if (!string.IsNullOrEmpty(item.OldPrice))
+                        {
+                            <span class="text-xs text-gray-400 line-through">@item.OldPrice</span>
+                        }
+                    </div>
+
+                    <button type="button"
+                            class="add-to-cart-btn w-8 h-8 shrink-0 rounded-full border border-amber-300 text-amber-500 hover:bg-amber-400 hover:text-white hover:border-amber-400 flex items-center justify-center transition cursor-pointer"
+                            title="Thêm vào giỏ hàng"
+                            aria-label="Thêm @item.Name vào giỏ hàng">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+

@@ -1,0 +1,52 @@
+@{
+    var vouchers = new[]
+    {
+        new { Code = "#ACBBANK", Desc = "Hóa đơn trên 50.000 đ", Bg = "bg-[#FFF3DA]", TextColor = "text-amber-500", BtnBg = "bg-amber-400 hover:bg-amber-500" },
+        new { Code = "#SaleBig", Desc = "Hóa đơn trên 50.000 đ", Bg = "bg-[#FCE5DE]", TextColor = "text-orange-500", BtnBg = "bg-orange-500 hover:bg-orange-600" },
+        new { Code = "#HDBANK", Desc = "Hóa đơn trên 50.000 đ", Bg = "bg-[#EAE3DD]", TextColor = "text-[#7B4F2C]", BtnBg = "bg-[#7B4F2C] hover:bg-[#633E22]" },
+        new { Code = "#VIETCOMBANK", Desc = "Hóa đơn trên 50.000 đ", Bg = "bg-[#D7F0FF]", TextColor = "text-sky-500", BtnBg = "bg-sky-500 hover:bg-sky-600" },
+        new { Code = "#CHAOBANMOI", Desc = "Hóa đơn trên 50.000 đ", Bg = "bg-[#DDF0D8]", TextColor = "text-green-700", BtnBg = "bg-green-700 hover:bg-green-800" },
+    };
+}
+
+<section class="mt-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        @foreach (var v in vouchers)
+        {
+            <div class="relative @v.Bg rounded-2xl px-5 py-4 flex flex-col justify-between gap-4 overflow-hidden shadow-xs">
+                <!-- 2 khuyết tròn tạo hình vé voucher -->
+                <span class="absolute top-1/2 -translate-y-1/2 -left-2.5 w-5 h-5 rounded-full bg-white"></span>
+                <span class="absolute top-1/2 -translate-y-1/2 -right-2.5 w-5 h-5 rounded-full bg-white"></span>
+
+                <div>
+                    <div class="font-bold text-sm @v.TextColor">@v.Code</div>
+                    <p class="text-xs text-stone-700 mt-1">@v.Desc</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold @v.TextColor">@v.Code</span>
+                    <button type="button"
+                            data-voucher="@v.Code.TrimStart('#')"
+                            class="save-voucher-btn px-3.5 py-1.5 rounded-full @v.BtnBg text-white text-xs font-medium transition cursor-pointer">
+                        Lưu lại
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll(".save-voucher-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const code = btn.getAttribute("data-voucher");
+            if (code && navigator.clipboard) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            }
+            btn.textContent = "Đã lưu ✓";
+            btn.disabled = true;
+            btn.classList.add("opacity-75");
+        });
+    });
+</script>
+

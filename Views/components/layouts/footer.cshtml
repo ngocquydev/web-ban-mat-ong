@@ -1,0 +1,123 @@
+<footer class="bg-[#FFF3D6] text-stone-700 pt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Hàng trên: Logo + Đăng ký nhận tin -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="w-[150px] shrink-0 block">
+                <img src="https://nongsan.monamedia.net/wp-content/uploads/2023/11/nongsan-logo.png" alt="Logo" class="w-full h-auto object-contain" loading="lazy" />
+            </a>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+                <span class="text-2xl font-bold text-amber-500 whitespace-nowrap">Đăng ký nhận tin</span>
+                <form class="flex items-center bg-white rounded-lg border border-amber-200 px-4 py-2.5 w-full sm:w-96 shadow-sm">
+                    <input type="email"
+                           placeholder="Nhập email của bạn"
+                           class="w-full text-sm focus:outline-none bg-transparent" />
+                    <button type="submit" class="text-amber-500 hover:text-amber-600 ml-2" aria-label="Gửi">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Nội dung 4 cột -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 text-sm leading-relaxed">
+            <!-- Cột 1: Về Mona Honey -->
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-bold text-stone-900 text-base mb-2">Về Mona Honey</h3>
+                    <p>Mona Honey là thương hiệu mật ong chất lượng cao, với đa dạng sản phẩm phục vụ mọi nhu cầu: Mật ong, phấn hoa, sữa ong chúa, sáp ong, tinh bột nghệ.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-stone-900 text-base mb-2">Bản quyền của Công ty TNHH Mona Honey</h3>
+                    <p class="mb-2">Mona Honey là thương hiệu mật ong chất lượng cao, với đa dạng sản phẩm phục vụ mọi nhu cầu: Mật ong, phấn hoa, sữa ong chúa, sáp ong, tinh bột nghệ.</p>
+                    <p>Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm số 1234/4321/BQLATTP-HCM do Ban Quản lý An toàn thực phẩm thành phố Hồ Chí Minh cấp ngày 30/02/2022</p>
+                </div>
+            </div>
+
+            <!-- Cột 2: Thông tin liên hệ -->
+            <div class="space-y-4">
+                <h3 class="font-bold text-stone-900 text-base">Thông tin liên hệ</h3>
+
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 font-semibold text-stone-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+                        </svg>
+                        <span>Hệ thống chi nhánh cửa hàng</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded bg-amber-500 text-white text-xs font-medium">Mona.Media</span>
+                        <span class="px-3 py-1 rounded bg-amber-200/70 text-stone-800 text-xs font-medium">Mona.Software</span>
+                    </div>
+                    <p>1073/23 Cách Mạng Tháng 8, P.7, Q.Tân Bình, TP.HCM</p>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-2 font-semibold text-stone-800 mb-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
+                        </svg>
+                        <span>Điện thoại</span>
+                    </div>
+                    <a href="tel:0313728397" class="!text-stone-700 hover:!text-amber-600">0313728397</a>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-2 font-semibold text-stone-800 mb-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
+                        <span>Email</span>
+                    </div>
+                    <a href="mailto:info@themona.global" class="!text-stone-700 hover:!text-amber-600">info@themona.global</a>
+                </div>
+
+                <div>
+                    <div class="font-semibold text-stone-800 mb-2">Kết nối với chúng tôi</div>
+                    <div class="flex items-center gap-2">
+                        <a href="#" class="w-8 h-8 rounded border border-amber-400 !text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:!text-white transition" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded border border-amber-400 !text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:!text-white transition" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded border border-amber-400 !text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:!text-white transition text-[10px] font-bold" aria-label="Zalo">
+                            Zalo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột 3: Liên kết nhanh -->
+            <div>
+                <h3 class="font-bold text-stone-900 text-base mb-3">Liên kết nhanh</h3>
+                <ul class="space-y-2">
+                    <li><a asp-controller="Home" asp-action="Index" class="!text-amber-500 font-medium">Trang chủ</a></li>
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Giới thiệu</a></li>
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Dịch vụ doanh nghiệp</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 4: Chính sách -->
+            <div>
+                <h3 class="font-bold text-stone-900 text-base mb-3">Chính sách</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Chính sách bảo hành</a></li>
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Câu chuyện thương hiệu</a></li>
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Chính sách thanh toán</a></li>
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Chính sách giao hàng</a></li>
+                    <li><a href="#" class="!text-stone-700 hover:!text-amber-500">Hướng dẫn mua hàng Online</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh bản quyền dưới cùng -->
+    <div class="bg-amber-500 text-center py-2.5 rounded-t-3xl text-sm text-stone-900">
+        &copy; Thiết kế và lập trình bởi <strong>MONA.Media / Website</strong>
+    </div>
+</footer>
+
