@@ -1,0 +1,13 @@
+current_branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ "$current_branch" = "main" ]; then
+  echo "Khong duoc phep day code truc tiep len nhanh 'main'! Hay chuyen sang nhanh khac (vd: git checkout -b dev) roi push."
+  exit 1
+fi
+
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Khong duoc phep day code truc tiep len nhanh 'main'!"
+    exit 1
+  fi
+done
+
