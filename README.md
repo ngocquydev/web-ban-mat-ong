@@ -66,3 +66,4 @@ MyMvcApp/
    ```
    *(Hoặc dùng `dotnet run` nếu không cần tự động reload khi sửa file).*
 4. Mở trình duyệt theo địa chỉ hiển thị trong terminal (ví dụ `http://localhost:5xxx`).
+
