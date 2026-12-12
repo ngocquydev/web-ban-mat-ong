@@ -1,0 +1,206 @@
+@{
+    var dealProducts = new[]
+    {
+        new { Name = "Mật Ong Rừng Đà Lạt 1L", Image = "/images/honey-3.svg", Badge = "Bán chạy", Price = "35.000₫", OldPrice = "45.000₫" },
+        new { Name = "Mật Ong Hảo Hạn 1L", Image = "/images/honey-1.svg", Badge = "Bán chạy", Price = "80.000₫", OldPrice = "85.000₫" },
+        new { Name = "Mật Ong Nhập Khẩu 1L", Image = "/images/honey-2.svg", Badge = "Bán chạy", Price = "80.000₫", OldPrice = "85.000₫" },
+        new { Name = "Mật Ong Hoa Nhãn 3L", Image = "/images/honey-4.svg", Badge = "Bán chạy", Price = "456.000₫", OldPrice = "569.000₫" },
+        new { Name = "Mật Ong Rừng Đà Lạt 3L", Image = "/images/honey-3.svg", Badge = "Bán chạy", Price = "210.000₫", OldPrice = "234.000₫" },
+        new { Name = "Mật Ong Nguyên Chất 5L", Image = "/images/honey-4.svg", Badge = "Bán chạy", Price = "180.000₫", OldPrice = "220.000₫" },
+        new { Name = "Mật Ong Hảo Hạn 5L", Image = "/images/honey-1.svg", Badge = "Bán chạy", Price = "155.000₫", OldPrice = "190.000₫" },
+    };
+
+    var topWaveSb = new System.Text.StringBuilder("M0,20 Q30,40 60,20");
+    for (int x = 120; x <= 3600; x += 60)
+    {
+        topWaveSb.Append($" T{x},20");
+    }
+    topWaveSb.Append(" L3600,40 L0,40 Z");
+    var topWavePath = topWaveSb.ToString();
+
+    var bottomWaveSb = new System.Text.StringBuilder("M0,0 L3600,0 L3600,20 Q3570,0 3540,20");
+    for (int x = 3480; x >= 0; x -= 60)
+    {
+        bottomWaveSb.Append($" T{x},20");
+    }
+    bottomWaveSb.Append(" Z");
+    var bottomWavePath = bottomWaveSb.ToString();
+}
+
+<style>
+    @@keyframes flashBolt {
+        0%, 100% {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+        }
+        50% {
+            transform: scale(1.22) rotate(-8deg);
+            opacity: 0.85;
+            filter: drop-shadow(0 0 14px rgba(255, 255, 200, 1));
+        }
+    }
+</style>
+
+<section class="relative w-screen left-1/2 -translate-x-1/2 my-10">
+    <!-- Sóng lượn trên -->
+    <div class="w-full overflow-hidden leading-none">
+        <svg id="deal-wave-top" class="w-[300%] max-w-none h-5 sm:h-7 block will-change-transform" style="transform: translate3d(-33.3333%, 0, 0);" viewBox="0 0 3600 40" preserveAspectRatio="none">
+            <path d="@topWavePath" fill="#F7B519" />
+        </svg>
+    </div>
+
+    <!-- Thân nền vàng cam -->
+    <div class="bg-[#F7B519] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header + Countdown -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-1.5 text-sm text-white/95 font-medium mb-1">
+                        <span>Sản phẩm khuyến mãi</span>
+                        <span>🐝</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">
+                        Giá tốt mỗi ngày
+                    </h2>
+                </div>
+
+                <!-- Đồng hồ đếm ngược -->
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-yellow-200 text-3xl sm:text-4xl mr-1.5 drop-shadow-[0_0_8px_rgba(255,255,255,0.75)] animate-[flashBolt_1.2s_ease-in-out_infinite]"></i>
+                    <div id="cd-days" class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#3A8430] border-2 border-[#FDF1CC] text-white font-bold text-sm sm:text-base flex items-center justify-center shadow-sm">02</div>
+                    <span class="text-white font-bold">:</span>
+                    <div id="cd-hours" class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#3A8430] border-2 border-[#FDF1CC] text-white font-bold text-sm sm:text-base flex items-center justify-center shadow-sm">12</div>
+                    <span class="text-white font-bold">:</span>
+                    <div id="cd-mins" class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#3A8430] border-2 border-[#FDF1CC] text-white font-bold text-sm sm:text-base flex items-center justify-center shadow-sm">45</div>
+                    <span class="text-white font-bold">:</span>
+                    <div id="cd-secs" class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#3A8430] border-2 border-[#FDF1CC] text-white font-bold text-sm sm:text-base flex items-center justify-center shadow-sm">30</div>
+                </div>
+            </div>
+
+            <!-- Slider Sản phẩm -->
+            <div class="relative">
+                <button id="deal-prev-btn"
+                        type="button"
+                        class="hidden sm:flex absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white text-amber-500 shadow-md items-center justify-center hover:bg-amber-50 transition cursor-pointer"
+                        aria-label="Trước">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+
+                <div id="deal-track" class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 no-scrollbar" style="scrollbar-width: none;">
+                    @foreach (var item in dealProducts)
+                    {
+                        <div class="snap-start shrink-0 w-[75%] sm:w-[46%] md:w-[31%] lg:w-[calc(20%-13px)] group bg-white rounded-2xl p-3 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                            <div>
+                                <a href="#" class="block aspect-square rounded-xl overflow-hidden bg-gray-50 mb-3">
+                                    <img src="@item.Image"
+                                         alt="@item.Name"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                                         loading="lazy" />
+                                </a>
+
+                                <h3 class="text-sm font-medium text-stone-800 line-clamp-2 min-h-[20px]">
+                                    <a href="#" class="!text-stone-800 hover:!text-amber-500 transition">@item.Name</a>
+                                </h3>
+
+                                @if (!string.IsNullOrEmpty(item.Badge))
+                                {
+                                    <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded bg-[#EAE3DD] text-[#7B4F2C] text-[11px] font-medium">
+                                        @item.Badge
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2 mt-4 pt-1">
+                                <div class="flex flex-wrap items-baseline gap-1.5">
+                                    <span class="text-sm font-bold text-amber-500">@item.Price</span>
+                                    <span class="text-xs text-gray-400 line-through">@item.OldPrice</span>
+                                </div>
+
+                                <button type="button"
+                                        class="w-8 h-8 shrink-0 rounded-full border border-amber-300 text-amber-500 hover:bg-amber-400 hover:text-white hover:border-amber-400 flex items-center justify-center transition cursor-pointer"
+                                        title="Thêm vào giỏ hàng"
+                                        aria-label="Thêm @item.Name vào giỏ hàng">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <button id="deal-next-btn"
+                        type="button"
+                        class="hidden sm:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white text-amber-500 shadow-md items-center justify-center hover:bg-amber-50 transition cursor-pointer"
+                        aria-label="Tiếp">
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sóng lượn dưới -->
+    <div class="w-full overflow-hidden leading-none">
+        <svg id="deal-wave-bottom" class="w-[300%] max-w-none h-5 sm:h-7 block will-change-transform" style="transform: translate3d(-33.3333%, 0, 0);" viewBox="0 0 3600 40" preserveAspectRatio="none">
+            <path d="@bottomWavePath" fill="#F7B519" />
+        </svg>
+    </div>
+</section>
+
+<script>
+    (function () {
+        // Hiệu ứng sóng lượn chuyển động qua lại khi cuộn trang
+        const waveTop = document.getElementById("deal-wave-top");
+        const waveBottom = document.getElementById("deal-wave-bottom");
+        let ticking = false;
+
+        function updateWaveOnScroll() {
+            const offset = Math.max(-600, Math.min(600, window.scrollY * 0.25));
+            if (waveTop) {
+                waveTop.style.transform = `translate3d(calc(-33.3333% + ${offset}px), 0, 0)`;
+            }
+            if (waveBottom) {
+                waveBottom.style.transform = `translate3d(calc(-33.3333% - ${offset}px), 0, 0)`;
+            }
+            ticking = false;
+        }
+
+        window.addEventListener("scroll", function () {
+            if (!ticking) {
+                window.requestAnimationFrame(updateWaveOnScroll);
+                ticking = true;
+            }
+        }, { passive: true });
+        updateWaveOnScroll();
+
+        // Slider trái / phải
+        const track = document.getElementById("deal-track");
+        document.getElementById("deal-prev-btn")?.addEventListener("click", function () {
+            track?.scrollBy({ left: -280, behavior: "smooth" });
+        });
+        document.getElementById("deal-next-btn")?.addEventListener("click", function () {
+            track?.scrollBy({ left: 280, behavior: "smooth" });
+        });
+
+        // Countdown đếm ngược (ví dụ còn 2 ngày 12 giờ 45 phút 30 giây)
+        let totalSeconds = 2 * 86400 + 12 * 3600 + 45 * 60 + 30;
+        const elDays = document.getElementById("cd-days");
+        const elHours = document.getElementById("cd-hours");
+        const elMins = document.getElementById("cd-mins");
+        const elSecs = document.getElementById("cd-secs");
+
+        function updateTimer() {
+            if (totalSeconds <= 0) return;
+            totalSeconds--;
+            const d = Math.floor(totalSeconds / 86400);
+            const h = Math.floor((totalSeconds % 86400) / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+
+            if (elDays) elDays.textContent = String(d).padStart(2, "0");
+            if (elHours) elHours.textContent = String(h).padStart(2, "0");
+            if (elMins) elMins.textContent = String(m).padStart(2, "0");
+            if (elSecs) elSecs.textContent = String(s).padStart(2, "0");
+        }
+        setInterval(updateTimer, 1000);
+    })();
+</script>
